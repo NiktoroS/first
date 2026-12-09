@@ -134,7 +134,7 @@ class SudokuSolver
      */
     static public function saveAc($resultRows = [], $startRows = [], $level = null, $gadget = "Mi11")
     {
-        self::$scenarioId = rand(10, 99);
+        self::$scenarioId = time();
         if (!$level) {
             $level = time();
             $return = "{$gadget}.{$level}";
@@ -143,14 +143,23 @@ class SudokuSolver
             $return = "{$gadget}.{$level}." . time();
         }
         $data = [
-            "name"  => "{$gadget} {$level}",
-            "mode"  => 2,
-            "gapBetweenCyc" => 0,
-            "isCycle"       => true,
-            "cycleType"     => 2,
-            "cycleDuration" => 0,
-            "cycleReps"     => 1,
-            "items"         => []
+            "name"              => "{$gadget} {$level}",
+            "mode"              => 2,
+            "cycleType"         => 2,
+            "cycleDuration"     => 0,
+            "cycleReps"         => 1,
+            "targetPackageName" => "",
+            "items"             => [],
+            "additional"        => [
+                "gst"   => 0,
+                "gap"   => 100,
+                "ast"   => 0,
+                "sd"    => 350,
+                "cst"   => 0,
+                "cd"    => 10,
+                "anti"  => true,
+                "time"  => time()
+            ]
         ];
         for ($button = 1; $button < 10; $button ++) {
             $data["items"][] = self::getAcButton($button, $gadget);
@@ -274,12 +283,12 @@ class SudokuSolver
         }
         return [
             "scenarioId"    => self::$scenarioId,
-            "priority"      => 0,
             "type"          => "CLICK",
             "gapNext"       => 50,
+            "priority"      => 0,
+            "repeatCount"   => 1,
             "x"             => ($val % 5) * $xDelta + $xOffset,
             "y"             => floor($val / 5) * $yDelta + $yOffset,
-            "repeatCount"   => 1,
             "clickDuration" => 25,
             "cdShowType"    => 0
         ];
@@ -316,12 +325,12 @@ class SudokuSolver
         }
         return [
             "scenarioId"    => self::$scenarioId,
-            "priority"      => 0,
             "type"          => "CLICK",
             "gapNext"       => 50,
+            "priority"      => 0,
+            "repeatCount"   => 1,
             "x"             => $xOffset + $x * $xDelta,
             "y"             => $yOffset + $y * $yDelta,
-            "repeatCount"   => 1,
             "clickDuration" => 25,
             "cdShowType"    => 0
         ];
