@@ -134,7 +134,7 @@ class SudokuSolver
      */
     static public function saveAc($resultRows = [], $startRows = [], $level = null, $gadget = "Mi11")
     {
-        self::$scenarioId = time();
+        self::$scenarioId = intval(microtime(true) * 1000);
         if (!$level) {
             $level = time();
             $return = "{$gadget}.{$level}";
@@ -146,7 +146,7 @@ class SudokuSolver
             "name"              => "{$gadget} {$level}",
             "mode"              => 2,
             "cycleType"         => 2,
-            "cycleDuration"     => 0,
+            "cycleDuration"     => 300000,
             "cycleReps"         => 1,
             "targetPackageName" => "",
             "items"             => [],
@@ -158,7 +158,7 @@ class SudokuSolver
                 "cst"   => 0,
                 "cd"    => 10,
                 "anti"  => true,
-                "time"  => time()
+                "time"  => self::$scenarioId
             ]
         ];
         for ($button = 1; $button < 10; $button ++) {
